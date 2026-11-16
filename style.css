@@ -1,0 +1,154 @@
+/*
+ * The address's own home page (site/root.py): the shop's sign, alone. Colours come from
+ * specs/theme.yaml through the page; the fonts are the website's own.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--sign);
+  background: radial-gradient(
+      ellipse 120% 70% at 50% 0%,
+      color-mix(in srgb, var(--sign) 78%, var(--gold)) 0%,
+      var(--sign) 62%
+    )
+    fixed;
+  color: var(--sign-ink);
+  font-family: "Plex Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.door {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 16px calc(32px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.door__card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.door__badge {
+  display: block;
+  width: 168px;
+  height: 168px;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.38));
+}
+
+.door__name {
+  margin: 0;
+  font-family: "Ruqaa", "Plex Arabic", serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.door__line {
+  margin: 6px 0 0;
+  font-size: 17px;
+  opacity: 0.92;
+}
+
+.door__since {
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.door__since::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline: 10px;
+  vertical-align: middle;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* The badge's ring, unrolled: the same strip as the website's sign. */
+.door__ornament {
+  max-width: 260px;
+  height: 16px;
+  margin: 24px auto;
+  background-color: var(--gold);
+  -webkit-mask: var(--ornament) repeat-x center / 32px 16px;
+  mask: var(--ornament) repeat-x center / 32px 16px;
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Crect x='0' y='7.4' width='32' height='1.2'/%3E%3Crect x='11.5' y='3.5' width='9' height='9'/%3E%3Crect x='11.5' y='3.5' width='9' height='9' transform='rotate(45 16 8)'/%3E%3C/svg%3E");
+}
+
+.door__go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--sign-ink);
+  color: var(--sign);
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.32);
+}
+
+.door__go:hover {
+  background: var(--gold);
+}
+
+.door__where {
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.88;
+}
+
+.door__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+
+.door__more a {
+  padding: 6px 2px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.door__more a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (min-width: 720px) {
+  .door__badge {
+    width: 200px;
+    height: 200px;
+  }
+  .door__name {
+    font-size: 56px;
+  }
+}

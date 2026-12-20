@@ -1,8 +1,5 @@
-# Mohanad Retail and Wholesale
+# asser22.github.io
 
-Account-level Pages site for the Mohanad price catalog in Alexandria.
+Sends visitors from the account address to my website at [asser22.github.io/Asser-Moustafa](https://asser22.github.io/Asser-Moustafa/).
 
-[Open the catalog](https://asser22.github.io/)
-
-## Local preview
-Run `python3 -m http.server 8000` in this directory and open `http://localhost:8000`. The published entry point is [index.html](index.html).
+The Mohanad household supplies catalog that used to live here is at [asser22.github.io/MohanadForPaper-Plastic](https://asser22.github.io/MohanadForPaper-Plastic/).
